@@ -1,4 +1,3 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const loading=document.querySelector('#loading');
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8ec7e8); scene.fog=new THREE.Fog(0x8ec7e8,90,360);
