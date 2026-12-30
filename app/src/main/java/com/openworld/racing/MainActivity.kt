@@ -1,0 +1,31 @@
+package com.openworld.racing
+
+import android.app.Activity
+import android.os.Bundle
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.view.View
+import android.view.WindowManager
+
+class MainActivity : Activity() {
+    private lateinit var game: WebView
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.decorView.systemUiVisibility =
+            (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+             or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_STABLE)
+        game = WebView(this)
+        game.settings.javaScriptEnabled = true
+        game.settings.domStorageEnabled = true
+        game.settings.loadWithOverviewMode = true
+        game.settings.useWideViewPort = true
+        game.webViewClient = WebViewClient()
+        game.webChromeClient = WebChromeClient()
+        setContentView(game)
+        game.loadUrl("file:///android_asset/index.html")
+    }
+    @Deprecated("Deprecated in Android")
+    override fun onBackPressed() { game.evaluateJavascript("togglePause()", null) }
+}
