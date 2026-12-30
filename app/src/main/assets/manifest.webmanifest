@@ -1,0 +1,17 @@
+{
+  "name": "CAR RACING OPEN WORLD",
+  "short_name": "CAR RACING",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#090d15",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "1248x1248",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
